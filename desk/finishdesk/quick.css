@@ -1,0 +1,21 @@
+.lha-shade{position:fixed;inset:0;display:flex;align-items:flex-start;justify-content:center;padding:clamp(12px,14vh,135px) 14px 12px;background:rgb(10 9 6/.34)}
+.lha-panel{display:flex;flex-direction:column;width:min(554px,100%);max-height:100%;background:var(--background);border-radius:13px;color:var(--foreground);box-shadow:0 18px 65px #0003;overflow:hidden;font-size:15px;line-height:1.5;--sub:color-mix(in srgb,var(--foreground) 64%,var(--background))}
+.lha-panel :is(header,footer,[role=option]){display:flex;align-items:center;gap:13px}
+.lha-panel header{border-bottom:1px solid var(--border);padding:16px 20px;color:var(--sub)}
+.lha-panel header:focus-within{border-color:var(--lh-accent)}
+.lha-panel input{min-width:0;flex:1;font-size:17px;background:transparent;color:var(--foreground);outline:none}
+.lha-panel input::placeholder{color:var(--sub)}
+.lha-panel header button{font-size:13px;padding:3px 6px;cursor:pointer}
+.lha-panel [role=listbox]{padding:7px;overflow-y:auto;max-height:min(415px,58vh);scroll-padding:8px}
+.lha-panel [role=option]{border-radius:6px;padding:9px 14px;cursor:pointer;line-height:24px}
+.lha-panel [role=option]:hover,.lha-panel header button:hover{background:var(--card)}
+.lha-panel [role=option][aria-selected=true]{background:color-mix(in srgb,var(--lh-accent) 14%,var(--background))}
+.lha-panel svg{color:var(--sub);flex-shrink:0}
+.lha-panel [aria-selected=true] svg{color:color-mix(in srgb,var(--lh-accent) 70%,var(--foreground))}
+.lha-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.lha-group{font-size:13px;color:var(--sub)}
+.lha-return{font-size:17px;line-height:1;width:16px;color:var(--foreground)}
+.lha-panel footer{border-top:1px solid var(--border);padding:12px 21px;justify-content:space-between;font-size:12px;color:var(--sub)}
+.lha-panel p{padding:25px 14px;text-align:center;color:var(--sub)}
+.lha-panel p[role=alert]{padding:9px;background:var(--card)}
+@media(max-width:480px){.lha-panel [role=option]{padding:8px 9px;gap:9px}.lha-panel input{font-size:15px}}

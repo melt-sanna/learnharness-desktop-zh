@@ -1,0 +1,17 @@
+/* Keep room to read the question when the keyboard resizes the viewport.
+   Field sizing remains intrinsic for short drafts. Only the textarea scrolls. */
+@media(max-height:560px) and (max-width:900px){
+ .lh-classroom form[data-testid=composer] textarea.lh-input{
+   max-height:clamp(60px,23dvh,112px);
+   overflow-y:auto;
+   overscroll-behavior:contain;
+   scroll-padding-block:6px
+ }
+ .lh-classroom:has(form[data-testid=composer] textarea:focus) main+div{
+   padding-bottom:max(6px,env(safe-area-inset-bottom))
+ }
+}
+
+/* Reserve the existing thumbnail slot while the blob decodes. */
+.lh-classroom .lesson-photo-frame{height:calc(var(--lh-prose-size) * var(--lh-prose-leading) * 5);margin-block:.75rem;display:flex;align-items:center}
+.lh-classroom .lesson-photo-frame figure{margin-block:0}

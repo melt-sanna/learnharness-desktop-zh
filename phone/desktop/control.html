@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>手机学习 · LearnHarness</title><link rel="stylesheet" href="control.css"></head>
+<body><main>
+<header><span class="brand">LearnHarness</span><span id="status" role="status">正在读取</span></header>
+<h1>手机学习</h1>
+<p>获准的浏览器可以访问本应用的课程和对话。提问将使用电脑的模型额度。仅连接自己的设备。</p>
+<section><div class="row"><strong>网页入口</strong><button id="toggle" disabled>开启</button></div>
+<p id="hint">入口默认关闭。开启后通过 Tailscale Funnel 建立公开的 HTTPS 8443 网址，重启应用后需要重新开启。</p>
+<dialog id="confirm-open" aria-labelledby="explain">
+  <strong id="explain">开启手机学习网页？</strong>
+  <p>网页将可从互联网访问。学习内容需要配对，授权浏览器可以查看课程、发送消息和使用模型额度。</p>
+  <p>关掉这个窗口后服务仍会运行。点「关闭」或退出桌面应用可以停止服务。</p>
+  <div class="row"><button class="light" id="cancel-open" autofocus>取消</button><button id="allow-open">开启网页</button></div>
+</dialog>
+<p id="address"></p><div id="error" role="alert"></div></section>
+<section id="pair" hidden>
+<div class="row"><strong>连接新手机</strong><button id="invite" class="light">生成一次性二维码</button></div>
+<div id="invitation" hidden><canvas id="qr"></canvas><p id="expiry"></p></div>
+<div id="pending" hidden><p id="question"></p><output id="code"></output><p>请核对手机上显示的六位数字。只有两边一致，且是你本人发起时，才允许连接。</p>
+<div class="row"><button class="light" id="reject">拒绝</button><button id="approve">数字一致，允许</button></div></div>
+</section>
+<section><strong>已授权的浏览器</strong><div id="devices"></div><p>关闭入口会保留授权。手机丢失时，可在关闭状态下撤销，再重新开启。撤销后该设备必须重新配对。</p></section>
+</main><script src="control.js"></script></body></html>

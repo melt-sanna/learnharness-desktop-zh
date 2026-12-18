@@ -1,0 +1,29 @@
+.lh-answer-history {
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.lh-answer-history [data-answered-option-label] {
+  min-width: 0;
+  flex: 1;
+}
+.lh-answer-history [data-testid="answered-confidence"] > span {
+  white-space: nowrap;
+}
+.lh-answer-history [data-testid="submitted-images"] img {
+  max-width: 100%;
+  object-fit: contain;
+}
+@media (max-width: 430px) {
+  .lh-answer-history :is([data-testid="answered-card"], [data-testid="problem-card"]) {
+    padding-inline: .625rem;
+  }
+  .lh-answer-history [data-selected] {
+    padding-inline: .5rem;
+  }
+  .lh-answer-history [data-answered-option-label] .lh-link {
+    font-size: .64em;
+  }
+}
+

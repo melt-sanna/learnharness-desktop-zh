@@ -1,0 +1,4 @@
+# Pinned UTF-8 sources and generated manifests are byte-sensitive.
+* -text
+*.png binary
+*.woff2 binary

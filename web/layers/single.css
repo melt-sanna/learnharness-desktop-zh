@@ -1,0 +1,32 @@
+html,body{margin:0;overflow:hidden}
+#root{--bar:42px;--room:calc(100dvh - var(--bar))}
+#root:has(.single-bar) :is(.lh-android-frame,.lh-android-main>.h-dvh,.lh-mobile-page,.lh-classroom){height:var(--room);min-height:0}
+.single-bar{height:var(--bar);padding:0 clamp(8px,2vw,20px);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:6px;background:var(--background);color:var(--foreground);font-size:13px}
+.single-bar>button,.go-tail,.camera-action,.album-action,.adjust-layout{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 7px;border-radius:8px;white-space:nowrap}
+.single-bar>button:hover,.adjust-layout,.camera-action:hover,.go-tail:hover{background:var(--accent)}
+.single-bar .brand{font-weight:700;letter-spacing:.06em;margin-right:auto}
+.line-slot{display:flex;align-items:center}
+.quick-tools{color:inherit;background:var(--background);border:1px solid var(--border);width:min(370px,92vw);margin:auto;padding:16px;border-radius:16px;max-height:86dvh;overflow:auto}
+.quick-tools::backdrop{background:#17263b55}
+.quick-tools>div{display:flex;justify-content:space-between;align-items:center}
+.quick-tools section{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}
+.quick-tools button{padding:8px;min-height:40px;border:1px solid var(--border);border-radius:9px;cursor:pointer}
+.quick-tools button:hover{background:var(--accent)}
+.lesson-row{min-width:0;overflow-wrap:anywhere;overflow-anchor:none}
+.lh-classroom main{overflow-anchor:none}
+.lh-rich .katex-display{max-width:100%;overflow:auto hidden;padding:5px 3px;margin:5px 0}
+.lh-rich .katex-display>.katex{display:block;width:max-content;min-width:100%;font-size:clamp(.88em,3.6vw,1.1em)}
+.lh-rich .lh-equation{max-width:100%;vertical-align:baseline}
+.lh-rich .katex .mathnormal,.lesson-reference .katex .mathnormal{font-family:KaTeX_Math,KaTeX_Main,serif}
+.lesson-reference{white-space:pre-wrap}.lesson-reference .katex{display:inline-block;width:max-content}
+.go-tail,.album-action,.camera-action,.adjust-layout{font-size:12px;color:var(--muted-foreground);flex:none;padding:0 4px}
+.adjust-layout{float:right;padding:0 9px;margin:0 0 4px 8px}
+[data-question-layout=expanded] .lh-question-scroll{max-height:56dvh}
+@media(max-width:600px){.single-bar{gap:2px;padding-inline:5px}.single-bar>button{padding-inline:6px}.lh-classroom [data-session-find-root]{padding-inline:12px}.lh-classroom .lh-answer-actions{gap:3px}.lh-classroom form:has(.camera-action){flex-wrap:wrap}.lh-classroom textarea{min-width:0}.lh-classroom .go-tail{padding-inline:2px}}
+@media(max-height:500px){#root:has(textarea:focus){--bar:0px}#root:has(textarea:focus) .single-bar{display:none}.lh-classroom .lh-question-scroll{max-height:24dvh}}
+
+.theme-sample{container-type:inline-size;padding-inline:6px;gap:2px}
+.theme-sample>span:first-child{white-space:nowrap;font-size:clamp(13px,17cqw,20px)}
+.theme-sample>span:last-child{gap:clamp(2px,3cqw,6px)}
+.theme-sample>span:last-child>*{width:clamp(6px,9cqw,12px);height:clamp(6px,9cqw,12px)}
+@media(max-width:370px){.single-bar>button{padding-inline:4px}}

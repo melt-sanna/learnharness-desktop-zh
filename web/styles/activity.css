@@ -1,0 +1,109 @@
+.lh-activity {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: .75rem .75rem max(1rem, env(safe-area-inset-bottom));
+}
+
+.lh-activity-toolbar,
+.lh-activity-form,
+.lh-activity-chat {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: .25rem;
+}
+
+.lh-activity-toolbar > :first-child,
+.lh-activity-chat > :first-child {
+  flex: 1;
+}
+
+.lh-activity-status:not(:empty) {
+  margin-block: .375rem;
+}
+
+.lh-activity-trail,
+.lh-activity-crumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.lh-activity-crumb {
+  min-height: 2rem;
+}
+
+.lh-activity-list {
+  margin-block: .375rem;
+  padding: 0;
+  list-style: none;
+}
+
+.lh-activity-list > li {
+  border-block-start: 1px solid var(--border);
+}
+
+.lh-activity-row {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: .375rem .5rem;
+  font-size: .875rem;
+  text-align: start;
+}
+
+.lh-activity-link {
+  border-radius: .375rem;
+}
+
+.lh-activity-link:hover,
+.lh-activity-crumb:hover {
+  background: var(--accent);
+}
+
+.lh-activity-link:focus-visible,
+.lh-activity-crumb:focus-visible,
+.lh-activity-form select:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+.lh-activity-label {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lh-activity-meta {
+  flex: 0 0 auto;
+}
+
+.lh-activity-form {
+  gap: .375rem;
+  padding: .375rem .5rem;
+}
+
+.lh-activity-form :is(input, select) {
+  flex: 1;
+  min-width: 0;
+}
+
+.lh-activity-form select {
+  height: 2.25rem;
+  border: 1px solid var(--input);
+  border-radius: .375rem;
+  padding-inline: .375rem;
+  background: var(--background);
+  color: var(--foreground);
+}
+

@@ -1,0 +1,20 @@
+.lha-trigger{height:24px;flex:none;padding:0 7px;border-radius:5px;font-size:12px;line-height:1;color:var(--foreground);background:var(--card);border:1px solid var(--border);cursor:pointer}
+.lha-trigger:hover,.lha-panel button:hover{background:var(--accent)}
+.lha-shade{position:fixed;inset:0;display:flex;align-items:flex-start;justify-content:center;padding:clamp(12px,15vh,150px) 14px 12px;background:rgb(10 9 6/.34)}
+.lha-panel{display:flex;flex-direction:column;width:min(548px,100%);max-height:100%;background:var(--background);border:1px solid var(--border);border-radius:calc(var(--radius) + 8px);color:var(--foreground);box-shadow:0 18px 65px #0003;overflow:hidden;font-size:14px;line-height:1.5;--lha-ink:color-mix(in srgb,var(--muted-foreground) 65%,var(--foreground))}
+.lha-panel :is(header,footer,[role=option]){display:flex;align-items:center;gap:13px}
+.lha-panel header{border-bottom:1px solid var(--border);padding:17px 20px;color:var(--lha-ink)}
+.lha-panel input{min-width:0;flex:1;font-size:16px;background:transparent;color:var(--foreground);outline:none}
+.lha-panel input::placeholder{color:var(--lha-ink)}
+.lha-panel header button{border:1px solid var(--border);border-radius:5px;font-size:12px;padding:2px 7px;cursor:pointer}
+.lha-panel [role=listbox]{padding:8px;overflow-y:auto;max-height:375px;scroll-padding:8px}
+.lha-panel [role=option]{border-radius:var(--radius);padding:10px 12px;cursor:pointer}
+.lha-panel [role=option]:hover{background:var(--card)}
+.lha-panel [role=option][aria-selected=true]{background:color-mix(in srgb,var(--lh-accent) 15%,var(--background))}
+.lha-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.lha-group{font-size:12px;color:var(--lha-ink);letter-spacing:.05em}
+.lha-return{font-size:16px;line-height:1;color:var(--foreground)}
+.lha-panel footer{border-top:1px solid var(--border);padding:12px 20px;justify-content:space-between;font-size:12px;color:var(--lha-ink)}
+.lha-panel p{padding:28px 14px;text-align:center;color:var(--lha-ink)}
+.lha-panel p[role=alert]{padding:10px;background:var(--card)}
+

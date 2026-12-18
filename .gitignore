@@ -1,0 +1,26 @@
+# Rebuild locally. Only the explicit source inventory is packaged.
+**/node_modules/
+**/__pycache__/
+*.py[cod]
+/out/
+/dist/
+/work/
+/web/public/
+/.local/
+/.cache/
+.env
+.env.*
+*.pfx
+*.p12
+*.pem
+*.key
+*.log
+*.exe
+*.zip
+*.asar
+*.sqlite*
+*.db
+*.session
+*.turn
+.DS_Store
+Thumbs.db

@@ -1,0 +1,115 @@
+/* Use the active theme for ink, paper and the single action color. */
+@app {--read-ink:var(--foreground);--read-line:color-mix(in srgb,var(--foreground) 15%,transparent);--read-quiet:color-mix(in srgb,var(--foreground) 74%,var(--background));--read-accent:color-mix(in srgb,var(--lh-accent,var(--primary)) 79%,var(--foreground));--read-fill:color-mix(in srgb,var(--foreground) 5%,var(--background))}
+@app :is(.single-bar,.lh-android-frame) :is(button,a,summary,input,select,[tabindex]):focus-visible{outline:2px solid var(--read-accent);outline-offset:-2px}
+@app .single-bar{padding-inline:10px;gap:2px;border-color:var(--read-line)}
+@app .single-bar>button{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:15px;min-width:40px;height:40px;padding-inline:7px;color:var(--foreground);border-radius:6px}
+@app .single-bar .brand{font-size:18px;letter-spacing:0;font-weight:650;padding-inline:5px}
+@app .single-bar>button:hover:not(:focus-visible){background:transparent}
+@app .single-bar>button:active{background:var(--read-fill)}
+@app .quick-tools{width:min(390px,calc(100vw - 24px));max-height:90dvh;padding:12px 20px 16px;border:0;border-radius:14px;font-size:15px}
+@app .quick-tools>div{font-size:18px}
+@app .quick-tools button{border:0;background:none;min-height:44px;padding:6px 0;font-size:15px;text-align:left;color:inherit;border-radius:0}
+@app .quick-tools>div button{color:var(--read-accent);min-width:44px;text-align:right}
+@app .quick-tools section{gap:0 16px;margin:8px 0 4px;border-top:1px solid var(--read-line)}
+@app .quick-tools section button{border-bottom:1px solid var(--read-line)}
+@app .quick-tools section button[aria-current],@app .quick-tools button:hover{color:var(--read-accent);font-weight:600}
+@app .quick-tools summary{font-size:14px;line-height:40px;color:var(--read-quiet)}
+@app .lh-graph-search{flex:1;max-width:28rem;background:var(--background);box-shadow:none;border-color:var(--read-line);border-radius:8px}
+@app .lh-graph-search input[aria-label]{box-shadow:none;border:none;background:transparent}
+@app .lh-graph-composer form,@app .lh-classroom main+div>div:has([data-testid=composer]){box-shadow:none;border:1px solid var(--read-line);border-radius:12px;background:var(--read-fill)}
+@app .lh-graph-composer form:focus-within,@app .lh-classroom main+div>div:has([data-testid=composer]:focus-within){border-color:var(--read-accent)}
+@app .lh-graph-composer [data-testid=home-mode-switch],@app [data-testid=session-kind-filter]{border:0;gap:12px;background:none;padding:0}
+@app :is([data-testid=home-mode-switch],[data-testid=session-kind-filter]) button{justify-content:center;font-size:15px;letter-spacing:0;background:none;border-radius:0;border-bottom:2px solid transparent;color:var(--read-quiet)}
+@app :is([data-testid=home-mode-switch],[data-testid=session-kind-filter]) button:is([aria-pressed=true],.bg-accent){color:var(--read-accent);border-color:currentColor;font-weight:600}
+@app .lh-graph-composer button svg.size-3{display:none}
+@app .lh-graph-composer .lh-stats-bar{padding-top:3px}
+@app .lh-graph-composer .lh-stats-bar button{min-width:56px}
+@app .lh-sidebar :is(.lh-sidebar-action,[data-testid^=new-session]){font-size:14px;min-height:40px;color:var(--read-quiet);letter-spacing:0}
+@app .lh-sidebar [data-testid=session-search]{height:38px;font-size:16px;box-shadow:none}
+@app .lh-sidebar [data-testid=session-kind-filter] button{min-height:36px;font-size:14px}
+@app .lh-classroom>header{height:52px;gap:4px;border-color:var(--read-line)}
+@app .lh-classroom [data-plugin-chrome-title]{font-size:17px;line-height:1.32;letter-spacing:0;font-weight:600}
+@app .course-actions{gap:0}
+@app .course-actions .course-chip{border:0;border-radius:5px;min-height:40px;padding:0 6px;font-size:14px;color:var(--read-accent)}
+@app .course-actions>span{font-size:12px;color:var(--read-quiet)}
+@app .course-menu button{font-size:15px;min-height:42px}
+@app .lh-classroom .mg-trigger{display:inline-grid;place-items:center;flex:none;width:36px;height:40px;padding:0;color:var(--foreground)}
+@app .lh-classroom [data-session-find-root]{padding:18px clamp(16px,4vw,28px)}
+@app .lesson-row :is(h1,h2,h3,h4){font-weight:650;line-height:1.44;letter-spacing:0;color:var(--foreground)}
+@app .lesson-row h3{font-size:1.15em}
+@app .lesson-row :is(p,li){line-height:1.78;overflow-wrap:anywhere}
+@app .lesson-row strong{font-weight:650;color:inherit}
+@app .lesson-row [data-testid=md-table]{padding-top:34px;margin:12px 0}
+@app [data-testid=md-table]:has([data-wide])::before{position:absolute;top:5px;left:0;content:"左右滑动查看";font-size:13px;line-height:24px;color:var(--read-quiet)}
+@app [data-testid=md-table] .overflow-x-auto{overscroll-behavior-x:contain;scroll-padding-inline:8px}
+@app [data-testid=md-table] [data-testid=md-copy]{width:36px;height:32px;opacity:1;color:var(--read-quiet)}
+@app .lesson-row [data-testid=md-table] :is(th,td){font-size:.94em;line-height:1.55;border:0;border-bottom:1px solid var(--read-line);padding:9px 12px;vertical-align:top;font-variant-numeric:tabular-nums}
+@app .lesson-row [data-testid=md-table] th{font-weight:600;background:var(--read-fill)}
+@app :is(.lh-graph-composer,[data-testid=composer]) :is(label,.album-action,.camera-action,.lh-draw-button){font-size:14px;color:var(--read-quiet);min-width:40px}
+@app .album-action{display:flex;align-items:center;justify-content:center}
+@app .lh-classroom form[data-testid=composer]{gap:5px}
+@app .lh-mobile-page-header{border-color:var(--read-line)}
+@app .lh-mobile-page-header h1{font-size:18px;font-weight:600;letter-spacing:0}
+@app .lh-settings{gap:18px;padding:4px 16px 32px}
+@app .lh-settings>section{margin:0;padding:0;border:0;border-radius:0;background:none}
+@app .lh-settings h2{font-size:15px;color:var(--foreground);letter-spacing:0;font-weight:600;margin:10px 0 4px}
+@app .lh-settings .lh-settings-row,@app .reader-themes summary{min-height:49px;font-size:15px;border-bottom:1px solid var(--read-line)}
+@app .reader-themes summary{cursor:pointer;display:flex;align-items:center;gap:10px;list-style:none}
+@app .reader-themes summary span{margin-left:auto;overflow-wrap:anywhere;text-align:right;color:var(--read-quiet)}
+@app .reader-themes summary::after{content:"";width:7px;height:7px;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(45deg);margin-right:6px}
+@app .reader-themes[open] summary::after{transform:rotate(225deg)}
+@app .lh-theme-grid{padding:10px 0;gap:12px}
+@app .lh-theme-grid button{border:0;background:transparent;padding:3px;box-shadow:none;overflow-wrap:anywhere;font-size:13px}
+@app .lh-theme-grid button[aria-pressed=true]{outline:2px solid var(--read-accent)}
+@app .lh-settings-row select{font-size:16px;background:none;border:none;max-width:57%;color:var(--read-quiet)}
+@app .lh-settings p{color:var(--read-quiet);font-size:13px;line-height:1.6}
+@app .lp-hub :is(.lp-path-pane,.lp-lane,.lp-roadmap,.lp-hub-body,.lp-roadmap-host){background:none;box-shadow:none;border:0;padding:0;border-radius:0}
+@app .lp-hub .lp-pane-title{display:none}
+@app .lp-hub .lp-header{padding-bottom:8px;border:0}
+@app .lp-hub .lp-progress-summary{padding:0;background:none;color:var(--read-quiet);font-size:14px}
+@app .lp-hub .lp-select{font-size:16px;min-height:42px;border-color:var(--read-line);background:transparent}
+@app .lp-hub .lib-action{border-radius:5px;background:transparent;color:var(--read-accent);font-size:15px}
+@app .lp-hub .lp-lane-cards{gap:0;display:flex;flex-direction:column}
+@app .lp-hub .lp-node-card:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 10px;background:none;color:inherit;border:0;border-bottom:1px solid var(--read-line);border-radius:0;box-shadow:none;padding:12px 4px;min-height:50px}
+@app .lp-hub .lp-node-card-title{font-size:16px;font-weight:500;overflow-wrap:anywhere}
+@app .lp-hub .lp-muted{font-size:14px;color:var(--read-quiet)}
+@app .lp-hub .lp-node-card-badges *{font-size:13px!important;background:none!important;color:var(--read-quiet)!important;border:0!important;padding:0!important}
+@app .lp-hub .lp-node-card[aria-pressed=true]{color:var(--read-accent);background:var(--read-fill)}
+@app .lh-mastery .lhm-node{border-color:var(--read-line);box-shadow:none}
+@media(max-width:460px){
+ @app .course-actions>span{margin-inline:2px}
+ @app .lh-classroom>header{gap:2px;padding-inline:6px}
+ @app .lh-classroom form[data-testid=composer] button[type=submit]{margin-left:auto}
+ @app .lh-classroom main+div:has([data-testid=composer]){padding-inline:12px}
+}
+@media(max-height:560px){
+ @app .lh-classroom>header{height:44px}
+ @app .lh-classroom [data-session-find-root]{padding-block:10px}
+}
+
+@app .lh-classroom [data-plugin-chrome-title]{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;overflow-wrap:anywhere;font-size:16px;line-height:1.32}
+@app .lh-classroom header .course-actions>span{white-space:nowrap}
+@app .lh-classroom .course-actions>button[aria-label="会话菜单"]{min-width:36px}
+@app .lh-classroom .lh-input:focus-visible,@app .lh-graph-composer .lh-input:focus-visible{outline:none}
+@app .lh-classroom .lh-input:focus-visible{outline-offset:0}
+@app .lh-graph-search:focus-within{border-color:var(--read-accent)}
+@app .lh-graph-search input[aria-label]:focus-visible{outline:none}
+@app [data-testid=session-find] input:focus-visible{outline:none;border-bottom:2px solid var(--read-accent);border-radius:0}
+@app .lesson-row [data-testid=md-table] table{border:0}
+@app .lesson-row [data-testid=md-table] .overflow-x-auto{border:0}
+@app .reader-alert{position:absolute;z-index:30;top:8px;left:10px;right:10px;margin:auto;max-width:36rem;padding:12px 16px;background:var(--background);border:1px solid var(--read-line);box-shadow:0 3px 10px #0001;border-radius:8px;display:flex;gap:16px;align-items:center;font-size:15px;line-height:1.6;text-align:left}
+@app .reader-alert span:last-child{margin-left:auto;flex:none;color:var(--read-accent)}
+@app .lh-graph-results,@app .lh-graph-node-card{box-shadow:none;background:var(--background);border:1px solid var(--read-line);border-radius:8px}
+@app .lh-graph-results li button{font-size:15px}
+@app .lh-graph-node-card :is(button,a){font-size:15px}
+@app .lh-graph-node-card h2{font-size:17px}
+@app .lp-hub .lp-node-card:focus-visible{outline-offset:-2px}
+@app .quick-tools section button:nth-last-child(1):nth-child(odd){grid-column:1/-1}
+@app .lh-graph-composer form:not(:has(textarea:focus)),@app .lh-classroom main+div>div:has([data-testid=composer]){background:var(--read-fill)}
+@app .lh-graph-composer form:has(textarea:focus),@app .lh-classroom main+div>div:has([data-testid=composer] textarea:focus){border-color:var(--read-accent)}
+@app .lh-graph-node-card{margin-bottom:10px}
+@app .lh-graph-node-card .lib-action{background:none;color:var(--read-accent);padding-left:0}
+@app .lh-graph-node-card a{display:flex;align-items:center;padding:2px 0;text-decoration:underline;text-underline-offset:4px}
+@app .lh-classroom>header:has(.mg-trigger) .course-actions{margin-left:auto}
+@app .lh-classroom [data-plugin-chrome-title]{text-wrap:pretty}
+@app .lh-classroom .course-actions .course-chip{white-space:nowrap}

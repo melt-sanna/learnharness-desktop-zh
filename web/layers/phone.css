@@ -1,0 +1,49 @@
+.lh-stats:has(.fb-journal){
+ --lh-stats-accent:color-mix(in oklab,#15926e 54%,var(--foreground));
+ --fb-rule:color-mix(in oklab,var(--foreground) 14%,transparent)
+}
+.lh-stats .lh-stats-content:has(.fb-journal){display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.lh-stats .lh-stats-content:has(.fb-journal) .lh-stats-card{border:0;border-radius:0;background:transparent;padding:0}
+.lh-stats .lh-stats-content:has(.fb-journal)>.lh-stats-card{border-top:1px solid var(--fb-rule);padding-top:16px}
+.lh-stats .lh-stats-content:has(.fb-journal) .lh-stats-tiles dt{font-size:14px}
+.lh-stats .fb-journal{min-width:0;font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;scroll-margin-top:8px}
+.lh-stats .fb-journal button{color:inherit;font:inherit;background:none;border:none;border-radius:0;padding:0;min-width:0;white-space:normal;box-shadow:none}
+.lh-stats .fb-journal button:focus-visible{outline:2px solid var(--lh-stats-accent);outline-offset:1px}
+.lh-stats .fb-journal h3{font-size:17px;font-weight:600;margin:0}
+.lh-stats .fb-journal .fb-sub{font-size:14px;color:var(--lh-stats-muted);font-weight:400}
+.lh-stats .fb-head{display:flex;align-items:center;gap:2px}
+.lh-stats .fb-head h2{font-size:22px;letter-spacing:-.02em;margin-right:auto}
+.lh-stats .fb-head h2 span{margin-left:9px}
+.lh-stats .fb-head button,.lh-stats .fb-journal .fb-more{min-height:42px;min-width:40px;display:grid;place-items:center;color:var(--lh-stats-accent)}
+.lh-stats .fb-head button:disabled{opacity:.36}
+.lh-stats .fb-week,.lh-stats .fb-ratings,.lh-stats .fb-metrics{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.lh-stats .fb-week{margin:13px 0 18px;padding-bottom:15px;border-bottom:1px solid var(--fb-rule)}
+.lh-stats .fb-week button{display:grid;justify-items:center;gap:4px;font-size:13px;color:var(--lh-stats-muted)}
+.lh-stats .fb-week b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--foreground);font-weight:550;font-size:17px}
+.lh-stats .fb-week [aria-pressed=true] b{background:var(--lh-stats-accent);color:var(--background)}
+.lh-stats .fb-week i{height:5px;width:5px;border-radius:50%}
+.lh-stats .fb-week .fb-active{background:var(--lh-stats-accent)}
+.lh-stats .fb-journal .fb-lesson{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 0}
+.lh-stats .fb-journal .fb-lesson+.fb-lesson{border-top:1px solid var(--fb-rule)}
+.lh-stats .fb-lesson svg{flex:none;color:var(--lh-stats-muted)}
+.lh-stats .fb-lesson svg:first-child{align-self:flex-start;margin-top:3px;color:var(--lh-stats-accent)}
+.lh-stats .fb-copy{display:grid;gap:2px;flex:1;min-width:0}
+.lh-stats .fb-copy strong{font-size:16px;line-height:1.45;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.lh-stats .fb-flash{margin-top:14px;padding-top:17px;border-top:1px solid var(--fb-rule)}
+.lh-stats .fb-metrics{grid-template-columns:repeat(3,minmax(0,1fr));margin:11px 0}
+.lh-stats .fb-metrics strong{font-weight:550;display:block;font-size:23px}
+.lh-stats .fb-ratings{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:15px 0;font-size:14px}
+.lh-stats .fb-ratings i{display:block;height:4px;background:var(--lh-stats-soft);margin-top:6px}
+.lh-stats .fb-ratings i:after{display:block;content:"";height:100%;width:var(--ratio);background:var(--lh-stats-accent)}
+.lh-stats .fb-topics>div{display:flex;gap:14px;justify-content:space-between;line-height:1.9}
+.lh-stats .fb-topics .fb-sub{flex:none}
+.lh-stats .fb-flash>p:last-child{margin-top:16px;font-size:13px}
+@media(max-width:365px){
+ .lh-stats .fb-head h2{font-size:19px}
+ .lh-stats .fb-head h2 span{margin-left:5px}
+ .lh-stats .fb-head .fb-jump{font-size:14px}
+}
+.lh-stats .lh-stats-content:has(.fb-journal)>.lh-stats-row:first-child{gap:4px}
+.lh-stats .lh-stats-content:has(.fb-journal)>.lh-stats-row:first-child button{background:none;border:0;border-radius:0;font-size:15px}
+.lh-stats .lh-stats-content:has(.fb-journal)>.lh-stats-row:first-child .lh-stats-year{font-size:17px}
+.lh-stats .lh-stats-content:has(.fb-journal)>.lh-stats-row:first-child button[aria-pressed=true]{color:var(--lh-stats-accent);box-shadow:inset 0 -2px var(--lh-stats-accent);font-weight:600}

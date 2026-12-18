@@ -1,0 +1,5 @@
+The QR generator in this directory is the QRCode vendor source included in
+qrcode-terminal 0.12.0. Its upstream source header names Kazuhiko Arase and
+the MIT license. LICENSE-MIT contains that license. LICENSE-npm is the Apache
+License 2.0 distributed with qrcode-terminal. The generator source headers
+and the distributor's license are retained.

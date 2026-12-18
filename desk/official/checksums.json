@@ -1,0 +1,34 @@
+{
+  ".next/static/chunks/0ewo7m1odvfsj.js": [
+    "95e4f082399e0883eec28ab6deebb90b01a4e6896cff25a5a71ec2c1da893bc6",
+    "cb7c35d19d0c2238f037ba725dbc7060ed025d26f4866429122c3c9df62b13a2"
+  ],
+  ".next/static/chunks/2p3phzkd2f5gn.js": [
+    "67a48c677a20f3afec776511176bebde517b8048617d6462542b5c41f85e508e",
+    "3a6d4bb8ed3c33588243abcd7927bb639d01afda7fd0c42d5f58a45b629b1142"
+  ],
+  "core-plugins/coding-questions/main.js": [
+    "3dbf606c7433cbcc6f09f46b44b0c7caafd568fc65e3833b0dc56d554890d046",
+    "eff31f7aceca140c4aacfa07689dcbaecb877cae14baf95946100c97a8344b96"
+  ],
+  "core-plugins/rich-code-blocks/main.js": [
+    "07702cf244e2653aa73b182e75290f5373e31fa1d2b63f4e14ddf17e0099bd7c",
+    "d64a316ca146f2ace690a873f1137a058014adc06f2d5928b3a4a66577376962"
+  ],
+  "core-plugins/flashcards/main.js": [
+    "42e17bd8abaecc32018f949407f713e4c04fc09ae33b1740d47c45535255a860",
+    "f2869fac7b1886a4f9457fb041857a075734ac0edebceba08e1a7127f977ce7d"
+  ],
+  "core-plugins/drawing-pad/main.js": [
+    "ec02c7f8eec1afc3331491085fb4e500272e2319b2cd781b4066776cfac21ddd",
+    "aeeb0464ac06397bba1be0c6bb2d97fdb23c4642da236bad5f319d1a68dff985"
+  ],
+  "core-plugins/flashcards/backend.cjs": [
+    "3909e693563826053eb56c122ea132c102fd650d7ae8eed6b9417a67f3dadc35",
+    "d7f6e286fefa609f4c1e56cedc7af4649624f95ae13b2d496769ed03e4b48ab1"
+  ],
+  "core-plugins/rich-code-blocks/assets/tex-worker.js": [
+    "276a21af9ddd19abcac55ac069aae95f4ffafe050dc795fe2a34b3b451075073",
+    "d8d5b7ea8410cbb723d5a465b376c47f45166da084a21bfb35a48e6f3a47f80d"
+  ]
+}

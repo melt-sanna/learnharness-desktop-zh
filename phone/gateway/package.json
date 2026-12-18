@@ -1,0 +1,8 @@
+{
+  "name": "learnharness-phone-gateway",
+  "private": true,
+  "type": "module",
+  "main": "index.cjs",
+  "scripts": {"test": "node --test test/*.test.cjs"},
+  "dependencies": {"web-push": "3.6.7"}
+}

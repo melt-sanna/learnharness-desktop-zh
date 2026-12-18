@@ -1,0 +1,74 @@
+{
+  "28": [
+    31,
+    "const LABELS = ['', 'Novice', 'Developing', 'Competent', 'Proficient', \"熟练掌握\"];\nconst LEVELS_ZH = ['', '入门', '进阶中', '胜任', '熟练', '熟练掌握'];\nconst levelText = n => n.level == null ? '未评估' : `${n.level}/5 ${LEVELS_ZH[n.level] || n.label || LABELS[n.level]}`;\nconst displayFolder = folder => !folder || folder === 'Ungrouped' ? '未分组' : folder;\n\nconst REASON_ZH = {\n  'Every rubric facet has at least four independent successes on distinct tasks and days over 21+ days, in two or more modes, with a 7+ day retention gap and recent success.': '每项评分维度均在至少 21 天内独立答对至少四次，分布在不同日期和任务，覆盖至少两种评估方式，并有间隔至少七天后的近期成功记录。',\n  'Review due: reassess stale evidence or repair a miss; this is not proof of forgetting.': '待复习。请重新评估较早的答题证据，或巩固错题。仅凭此状态无法判断是否遗忘。',\n  'Repeated independent successes over at least a week; level 5 needs longer spacing, more distinct tasks and two assessment modes.': '至少一周内多次独立答对。达到第 5 级需要更长间隔、更多不同任务和两种评估方式。',\n  'No eligible scored learner evidence for the current rubric. Coverage is not mastery.': '当前评分标准暂无符合要求的答题证据。已学习的内容仍需评估掌握度。',\n  'More independent checks on distinct days and tasks are needed for every rubric facet.': '每项评分维度都需要在不同日期和任务中增加独立检验。',\n};\nfunction displayReason(reason) {\n  const prefix = 'Automatic tutor-estimated level, not certification. ';\n  if (!reason) return '';\n  if (!reason.startsWith(prefix)) return REASON_ZH[reason] || reason;\n  const detail = reason.slice(prefix.length);\n  return '等级由导师自动估算，仅供参考。' + (REASON_ZH[detail] || detail);\n}\nfunction displayEvidence(summary) {\n  if (summary === 'No scored learner evidence.') return '暂无可评分的答题证据。';\n  if (summary?.startsWith('No scored learner evidence yet. This node was added after the last tutor turn')) {\n    return '暂无可评分的答题证据。此节点在该会话上次导师回复后新增，继续会话可评估已保存的答案，或进行一次新的检验。';\n  }\n  const match = /^(\\d+) tutor-estimated facet checks(?: \\((\\d+) older checks archived\\))?; (\\d+) human reviewed \\(informational\\)\\. Not machine verified\\.$/.exec(summary);\n  if (!match) return summary;\n  const [, checks, archived, reviewed] = match;\n  return `导师估算 ${checks} 次维度检验${archived ? `（其中 ${archived} 次已归档）` : ''}，人工复核 ${reviewed} 次。仅供参考，未经机器验证。`;\n}\n\nconst MODES = { recall: \"回忆\", application: \"应用\", explanation: \"讲解\", transfer: \"迁移应用\", composition: \"综合作答\", diagnosis: \"诊断\" };"
+  ],
+  "44": [
+    45,
+    "  header.append(el('span', \"名称\", 'lhm-grow'), el('span', \"掌握度\", 'lhm-cell lhm-w-mastery'), el('span', \"节点\", 'lhm-cell lhm-w-count'), el('span', \"上次学习\", 'lhm-cell lhm-w-date'));"
+  ],
+  "47": [
+    48,
+    "  const legend = el('p', \"1 入门 · 2 进阶中 · 3 胜任 · 4 熟练 · 5 熟练掌握。等级由导师自动估算，仅供参考。— 表示未评估。\", 'lhm-legend');"
+  ],
+  "118": [
+    119,
+    "      toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', `${open ? '收起' : '展开'} ${displayFolder(name)}`);"
+  ],
+  "120": [
+    121,
+    "      toggle.append(chevron, icon(open ? 'bookOpen' : 'book', 'lhm-icon lhm-muted'), el('span', displayFolder(name), 'lhm-name lhm-grow'));"
+  ],
+  "123": [
+    124,
+    "        cell('mastery', s.avg, 'lhm-w-mastery', `已评估 ${s.assessed}/${nodes.length} 个节点的平均等级`),"
+  ],
+  "142": [
+    143,
+    "          if (n.reviewDue) name.append(el('span', \"复习\", 'lhm-tag'));"
+  ],
+  "167": [
+    168,
+    "    const close = el('button', undefined, 'lhm-iconbtn'); close.type = 'button'; close.setAttribute('aria-label', \"关闭详情\"); close.append(icon('close'));"
+  ],
+  "172": [
+    175,
+    "    if (Number.isInteger(n.level)) level.append(el('span', \"估算\", 'lhm-tag'));\n    if (n.reviewDue) level.append(el('span', \"待复习\", 'lhm-tag'));\n    panel.append(head, level, el('p', displayReason(n.reason), 'lhm-reason'));"
+  ],
+  "178": [
+    182,
+    "    fact(\"文件夹\", displayFolder(n.folder));\n    fact(\"上次学习\", day(n.lastStudiedAt));\n    fact(\"上次评估\", day(n.lastAssessedAt));\n    fact(\"答题证据\", displayEvidence(n.evidenceSummary));"
+  ],
+  "183": [
+    184,
+    "    fact(\"校准\", cal.source === 'auto' ? `自动拟定 · ${day(cal.at)} · 首次评估前导师可调整` : cal.source ? `${cal.source === 'tutor' ? '导师校准' : cal.source === 'user' ? '用户校准' : cal.source} · ${day(cal.at)}` : \"尚未校准。系统可在后台拟定评分标准，导师也可在首次评估时设置。\");"
+  ],
+  "190": [
+    192,
+    "      const state = f.repairing ? \"错后巩固\" : f.masteryReady ? \"已有掌握证据\" : f.proficient ? \"熟练\" : (f.independentChecks ? \"积累中\" : \"暂无证据\");\n      const li = el('li'); li.append(el('span', facet, 'lhm-name'), el('span', `${f.independentChecks ?? 0} 次检验 · ${state} · 最近 ${day(f.lastSuccessAt)}`, 'lhm-muted'));"
+  ],
+  "194": [
+    195,
+    "    panel.append(section(\"评分标准\", (n.facets || []).length ? facetList : el('p', \"暂无评分标准。\", 'lhm-muted')));"
+  ],
+  "201": [
+    202,
+    "      li.append(link, el('span', target ? levelText(target) : \"节点缺失\", 'lhm-muted')); pre.append(li);"
+  ],
+  "203": [
+    204,
+    "    panel.append(section(\"先修知识\", (n.prerequisites || []).length ? pre : el('p', \"尚未设置先修知识。\", 'lhm-muted')));"
+  ],
+  "208": [
+    209,
+    "      const flags = [e.correct ? \"答对\" : \"答错\", e.independent ? \"独立作答\" : \"有提示作答\", MODES[e.mode] || e.mode, e.prerequisiteOf ? \"来自进阶任务\" : null].filter(Boolean).join(' · ');"
+  ],
+  "211": [
+    212,
+    "        const open = el('button', \"打开会话\", 'lhm-link'); open.type = 'button';"
+  ],
+  "217": [
+    218,
+    "    panel.append(section(\"近期答题证据\", (n.events || []).length ? ev : el('p', \"暂无评估记录。\", 'lhm-muted')));"
+  ]
+}

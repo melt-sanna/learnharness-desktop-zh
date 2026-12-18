@@ -1,0 +1,22 @@
+/* Append after phone.css. Reserve room for actions on touch screens. */
+.lh-rich :is([data-testid="md-copy"],[data-testid="md-mermaid-expand"]){
+ opacity:1;width:2.25rem;height:2.25rem;touch-action:manipulation
+}
+.lh-rich :is([data-testid="md-code"],[data-testid="md-mermaid"],[data-testid="md-table"],[data-testid="md-math"]){
+ min-width:0;max-width:100%;padding-top:2.55rem
+}
+.lh-rich [data-testid="md-code"] pre{margin:0;white-space:pre;overflow:auto;overflow-wrap:normal}
+.lh-rich [data-streamdown="table"] :is(th,td){padding:.4em .65em;white-space:nowrap;font-size:inherit}
+.lh-rich [data-streamdown="table"] th{border-bottom:1px solid var(--foreground)}
+.lh-rich [data-streamdown="table"] td{border-bottom:1px solid var(--border)}
+.lh-rich [data-testid="md-mermaid"] img,[data-testid="mermaid-overlay"] [data-lh-overlay-chart]:not(.bg-white) img{
+ background:var(--background);display:block;width:100%;height:auto
+}
+[data-testid="mermaid-overlay"]{
+ position:fixed;inset:0;z-index:2000!important;background:var(--background);
+ padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));
+ overscroll-behavior:contain
+}
+[data-testid="mermaid-overlay"] button{min-width:42px;min-height:42px;touch-action:manipulation}
+[data-testid="mermaid-overlay"] .touch-none{touch-action:none}
+

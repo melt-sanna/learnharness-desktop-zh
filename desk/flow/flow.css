@@ -1,0 +1,25 @@
+.lht-page .lhf-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-9px 0 19px}
+.lht-page .lhf-tools button{display:flex;gap:10px;align-items:center;padding:5px 10px;font-size:13px;color:var(--soft)}
+.lht-page .lhf-tools button::after{content:"↗";color:var(--foreground)}
+.lht-page .lhf-tools button:hover{color:var(--foreground)}
+.lhf-search{position:relative;min-width:0;width:min(348px,56%);font-size:14px;margin-left:8px;z-index:2}
+.lhf-search input{background:var(--background);border:1px solid var(--border);border-radius:var(--radius);padding:7px 12px;width:100%;color:var(--foreground)}
+.lhf-search input:focus-visible{outline:2px solid var(--ring);outline-offset:1px}
+.lhf-search [role=listbox],.lhf-note{position:absolute;top:calc(100% + 6px);left:0;width:100%;background:var(--popover);color:var(--foreground);border-radius:var(--radius);padding:6px;box-shadow:0 8px 28px #0002;border:1px solid var(--border);max-height:45vh;overflow:auto;overscroll-behavior:contain}
+.lhf-search [role=option],.lhf-search p{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px;border-radius:6px;overflow-wrap:anywhere;cursor:pointer}
+.lhf-search small{flex:none;color:var(--muted-foreground)}
+.lhf-search [role=option]:hover,.lhf-search [aria-selected=true]{background:var(--accent)}
+.lhf-perm{font-size:13px;line-height:1.65;padding:10px 12px;border-radius:8px;background:var(--background);color:var(--foreground);overflow-wrap:anywhere}
+.lhf-state{font-size:12px;color:var(--muted-foreground);margin-top:6px}
+.lhf-clear{font-size:12px;flex:none;color:var(--foreground);padding:3px 7px;border-radius:5px;cursor:pointer}
+.lhf-clear:hover{background:var(--accent)}
+@media(max-width:760px){
+ [data-testid=settings-dialog] [data-testid=settings-nav]{width:clamp(96px,21vw,145px)}
+ [data-testid=settings-dialog] [data-testid=settings-content] :is(.flex.items-center.justify-between,.flex.items-start.justify-between){flex-wrap:wrap;row-gap:6px}
+ [data-testid=settings-dialog] [data-testid=settings-content] :is([data-testid^=plugin-],[data-testid=group-colors]) .flex{max-width:100%}
+ [data-testid=settings-dialog] [data-testid=group-colors] .grid{grid-template-columns:minmax(0,1fr)}
+ [data-testid=settings-dialog] [data-testid=settings-content] [data-testid^=row-] {overflow-wrap:anywhere}
+ .lhf-search [role=option]{flex-wrap:wrap;gap:3px}
+ .lhf-search [role=listbox]{width:min(60vw,300px)}
+}
+

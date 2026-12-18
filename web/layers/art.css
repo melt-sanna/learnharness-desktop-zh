@@ -1,0 +1,22 @@
+:root{--ma-art:1}
+.lh-classroom:has(>.ma-back){position:relative}
+.lh-classroom .ma-back{position:absolute;top:57px;right:14px;z-index:2;display:flex;gap:6px;align-items:center;background:var(--background);color:var(--foreground);font-size:14px;padding:6px 10px;border:1px solid var(--border);border-radius:6px;min-height:36px;cursor:pointer}
+@media(min-width:980px){.lh-classroom:has(>.mg-panel) .ma-back{right:332px}}
+.mg-panel .ma-open{display:grid;place-items:center;width:100%;padding:6px;min-height:58px;background:#fff;border-radius:4px;cursor:zoom-in}
+.ma-open .lh-block-surface{width:min(100%,var(--ma-w,100%));display:block}
+.ma-open img{max-height:184px;object-fit:contain}
+.ma-state{color:var(--read-quiet,var(--muted-foreground));font-size:14px;display:flex;justify-content:space-between;align-items:center;min-height:48px}
+.ma-state button{padding:8px;text-decoration:underline}
+.mg-panel .ma-reference{padding:0 16px;border-bottom:1px solid var(--border);max-height:34%;overflow:auto;flex:none}
+.ma-reference .ma-open img,.ma-reference .lesson-photo-frame img{max-height:126px!important}
+.lh-classroom .mg-panel:focus{outline:none}
+.lh-classroom .mg-panel button:focus-visible,.lh-classroom button.ma-back:focus-visible{outline:1.5px solid currentColor;outline-offset:-2px}
+.ma-open[data-art=mermaid]{background:var(--background)}
+.ma-open .lh-block-surface{width:min(100%,calc(196px * var(--ma-ratio)))}
+.ma-reference .ma-open .lh-block-surface{width:min(100%,calc(116px * var(--ma-ratio)))}
+.ma-reference .mg-photo{padding-top:6px}
+.ma-reference [data-testid=visual-svg] img{max-height:106px;object-fit:contain}
+@media(max-height:639px){.mg-panel .ma-reference{display:none}}
+.lh-classroom:has(>.ma-back)>main{margin-top:44px}
+.lh-classroom .ma-back{top:56px;background:none;border:0;font-weight:500}
+.ma-reference .mg-photo{padding-bottom:8px}

@@ -1,0 +1,23 @@
+[data-testid=settings-dialog]{--sub:color-mix(in srgb,var(--foreground) 66%,var(--background));border-radius:14px;border:none;background:var(--background)}
+[data-testid=settings-dialog]>header{height:68px;padding-inline:24px;gap:22px}
+[data-testid=settings-dialog]>header h2{font-size:20px;line-height:1.5;font-weight:600}
+[data-testid=settings-dialog] .lhf-search{margin:0;width:min(360px,60%)}
+[data-testid=settings-dialog] .lhf-search input{font-size:14px;padding-right:34px;border-radius:6px;background:var(--card);border:1px solid transparent;outline-offset:0}
+[data-testid=settings-dialog] .lhf-search input::placeholder{color:var(--sub)}
+.lhf-search .lfd-reset{position:absolute;top:2px;right:3px;width:30px;height:32px;cursor:pointer;color:var(--foreground);font-size:19px}
+[data-testid=settings-dialog] .lhf-search [role=option] small{color:var(--sub)}
+[data-testid=settings-dialog] [data-testid=settings-nav]{padding:16px 12px;gap:3px;width:190px;background:var(--card);border-right:none}
+[data-testid=settings-dialog] [data-testid=settings-nav] button{font-size:14px;padding:8px 12px;gap:10px;line-height:21px;color:var(--sub);letter-spacing:0;border-radius:5px}
+[data-testid=settings-dialog] [data-testid=settings-nav] button[aria-current=true]{color:var(--foreground);font-weight:600;background:color-mix(in srgb,var(--lh-accent) 14%,var(--card))}
+[data-testid=settings-dialog] [data-testid=settings-nav] button svg{width:16px;height:16px}
+[data-testid=settings-dialog] [data-testid=settings-nav] hr{margin:9px 0}
+[data-testid=settings-dialog] .lhf-perm{color:var(--sub);border-radius:0;padding:0;font-size:14px;line-height:1.65}
+[data-testid=settings-dialog] :is([data-testid=section-core-plugins],[data-testid=section-plugins]){padding:22px 28px}
+[data-testid=settings-dialog] [data-testid=settings-content] :is(h2,h3){color:var(--foreground)}
+[data-testid=settings-dialog] [data-testid=settings-content] :is([data-testid^=plugin-],.lhf-state) .text-muted-foreground,[data-testid=settings-dialog] .lhf-state{color:var(--sub)}
+[data-testid=settings-dialog] [data-testid=settings-content] [data-testid^=plugin-]{padding:15px 0 4px}
+[data-testid=settings-dialog] [data-testid=settings-content] [data-testid^=plugin-] .text-xs{font-size:13px}
+[data-testid=settings-dialog] button:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}
+@media(max-width:760px){[data-testid=settings-dialog]>header{padding-inline:14px;gap:12px;height:58px}[data-testid=settings-dialog] [data-testid=settings-nav]{width:clamp(96px,23vw,144px);padding:10px 6px}[data-testid=settings-dialog] [data-testid=settings-nav] button{padding:7px 6px;font-size:13px;gap:6px}[data-testid=settings-dialog] :is([data-testid=section-core-plugins],[data-testid=section-plugins]){padding:16px}}
+@media(max-width:490px){[data-testid=settings-dialog] [data-testid=settings-nav] button svg{display:none}[data-testid=settings-dialog] [data-testid=settings-nav] button{padding-left:9px}[data-testid=settings-dialog] .lhf-search input{padding-left:8px;font-size:13px}}
+[data-testid=settings-dialog] [data-testid=settings-content] :is([data-testid=section-core-plugins],[data-testid=section-plugins])>:first-child{font-size:18px;font-weight:600}[data-testid=settings-dialog] [data-testid=settings-content] [data-testid^=plugin-] .text-muted-foreground{color:var(--sub)}

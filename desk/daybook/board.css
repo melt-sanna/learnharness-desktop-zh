@@ -1,0 +1,56 @@
+.lh-heatmap {
+ container-type:inline-size;
+ --db-wash:color-mix(in oklab,var(--hm-accent) 9%,transparent);
+ --db-ink:color-mix(in oklab,var(--hm-accent) 55%,var(--foreground));
+ --db-mute:color-mix(in oklab,var(--foreground) 70%,transparent);
+}
+.lh-heatmap .hm-grid {padding:4px}
+.lh-heatmap .hm-grid .db-dot {position:relative}
+.lh-heatmap .db-dot:after {content:"";position:absolute;inset:4px;border-radius:50%;background:var(--foreground);box-shadow:0 0 0 1px var(--background)}
+.lh-heatmap .hm-grid [tabindex]:focus-visible{outline:2px solid var(--foreground);outline-offset:1px}
+.lh-heatmap .db-info {color:var(--db-mute);margin-right:8px!important}
+.lh-heatmap .db-note {margin-right:auto;color:var(--db-ink)}
+.lh-heatmap .db-board {padding:19px 20px 14px;background:linear-gradient(125deg,var(--db-wash),transparent 38%)}
+.lh-heatmap :is(.db-head,.db-caption,.db-ratings,.db-tag,.db-topics,.db-topics>span,.db-ratings>span){display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lh-heatmap .db-head,.lh-heatmap .db-ratings {justify-content:space-between}
+.lh-heatmap .db-caption {gap:12px;font-size:14px}
+.lh-heatmap .db-caption strong {font-size:19px;letter-spacing:.03em}
+.lh-heatmap .db-caption span {color:var(--db-ink);font-weight:600}
+.lh-heatmap .db-week {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:16px 0 20px}
+.lh-heatmap .db-day {display:grid;gap:4px;padding:10px 3px;border-radius:10px;background:var(--hm-soft);font-size:13px;border:1px solid transparent;text-align:center}
+.lh-heatmap .db-day[aria-pressed=true] {background:color-mix(in oklab,var(--hm-accent) 16%,transparent);border-color:var(--hm-accent);box-shadow:inset 0 -2px var(--hm-accent)}
+.lh-heatmap .db-day:hover,.lh-heatmap .db-course:hover {background:var(--db-wash)}
+.lh-heatmap .db-panel {display:grid;grid-template-columns:minmax(0,1.26fr) minmax(0,1fr);gap:24px}
+.lh-heatmap .db-flash {border-left:1px solid var(--border);padding-left:24px}
+.lh-heatmap .db-sub,.lh-heatmap .db-foot {font-size:12px;color:var(--db-mute)}
+.lh-heatmap .db-board p {margin:16px 0}
+.lh-heatmap .db-course {display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;border:none;padding:13px 4px;border-bottom:1px solid var(--border)}
+.lh-heatmap .db-course:last-child {border-bottom:none}
+.lh-heatmap .db-desc {display:grid;gap:5px;min-width:0;flex:1}
+.lh-heatmap .db-title {font-size:14px;display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;font-weight:600}
+.lh-heatmap .db-tag {flex:none;font-size:12px;background:var(--db-wash);color:var(--db-ink);border-radius:7px;padding:6px 9px;font-weight:600}
+.lh-heatmap .db-practice {background:#8b5cf619;color:color-mix(in oklab,#9572ef 58%,var(--foreground))}
+.lh-heatmap .db-arrow {font-size:21px;color:var(--db-mute)}
+.lh-heatmap .db-metrics {display:grid;grid-template-columns:repeat(3,1fr);margin:10px 0 14px}
+.lh-heatmap .db-metrics b {display:block;font-size:23px;font-weight:600;line-height:1.3}
+.lh-heatmap .db-track {display:flex;gap:2px;height:7px;border-radius:6px;overflow:hidden;margin-bottom:9px}
+.lh-heatmap .db-ratings {font-size:12px}
+.lh-heatmap .db-ratings>span {gap:5px}
+.lh-heatmap .db-ratings i {height:7px;width:7px;border-radius:50%}
+.lh-heatmap .db-topics {margin-top:14px;font-size:12px;gap:6px}
+.lh-heatmap .db-topics>span {background:var(--hm-soft);padding:4px 8px;border-radius:6px;max-width:100%;flex-wrap:nowrap}
+.lh-heatmap .db-topics>span span {white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.lh-heatmap .db-topics b {color:var(--db-ink)}
+.lh-heatmap .db-foot {font-size:11px;margin-top:16px}
+@container(max-width:740px){
+ .lh-heatmap .db-panel {grid-template-columns:minmax(0,1fr);gap:12px}
+ .lh-heatmap .db-flash {padding:14px 0 0;border:0;border-top:1px solid var(--border)}
+ .lh-heatmap .db-week {gap:4px}
+ .lh-heatmap .db-day {font-size:12px}
+}
+@container(max-width:600px){
+ .lh-heatmap .db-week {grid-template-columns:repeat(4,minmax(0,1fr))}
+ .lh-heatmap .db-board {padding:12px}
+ .lh-heatmap .db-info {display:none}
+ .lh-heatmap .db-caption {gap:6px}
+}

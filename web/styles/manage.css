@@ -1,0 +1,97 @@
+.lh-manage {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding: 1rem clamp(.875rem, 4vw, 1.5rem) max(1.5rem, env(safe-area-inset-bottom));
+}
+
+.lh-manage .lh-manage-scope,
+.lh-manage .lh-manage-heading,
+.lh-manage .lh-manage-actions {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+}
+
+.lh-manage .lh-manage-scope,
+.lh-manage .lh-manage-confirm {
+  padding: .75rem;
+}
+
+.lh-manage .lh-manage-scope > .lh-manage-button {
+  margin-inline-start: auto;
+}
+
+.lh-manage .lh-manage-status {
+  font-size: .8125rem;
+  margin-block: .75rem;
+}
+
+.lh-manage .lh-manage-confirm,
+.lh-manage .lh-manage-section {
+  display: grid;
+  gap: .5rem;
+  margin-block-start: 1rem;
+}
+
+.lh-manage .lh-manage-section + .lh-manage-section {
+  border-top: 1px solid var(--border);
+  padding-block-start: 1rem;
+}
+
+.lh-manage .lh-manage-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .625rem;
+  min-width: 0;
+  padding-block: .25rem;
+}
+
+.lh-manage .lh-manage-model > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lh-manage .lh-manage-actions {
+  justify-content: flex-end;
+}
+
+.lh-manage .lh-manage-button {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .375rem .625rem;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: .8125rem;
+}
+
+.lh-manage select.lh-manage-button {
+  width: 7rem;
+  flex-shrink: 0;
+}
+
+.lh-manage .lh-manage-button:not(:disabled):hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.lh-manage .lh-manage-button:disabled {
+  opacity: .5;
+}
+
+.lh-manage .lh-manage-button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.lh-manage .lh-manage-primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+

@@ -1,0 +1,21 @@
+.lib-path:not([hidden]),.lib-choices{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-block:8px}
+.lib-path .lp-select{flex:1 1 9rem;min-width:0;max-width:100%;min-height:44px;font-size:16px}
+.lp-hub .lp-roadmap [hidden],.lp-hub .lib-path [hidden],.lp-hub .lib-path[hidden]{display:none!important}
+.lib-action,.lib-choices button{min-height:44px;padding:6px 12px;border-radius:10px;color:var(--primary);background:var(--muted);font-size:14px}
+.lib-choices{flex-basis:100%;font-size:14px}
+.lh-mastery .lhm-node,.lh-mastery .lhm-disclosure,.lh-mastery .lhm-toggle,.lh-graph-results li button,.lh-graph-node-card a{min-height:44px}
+.lh-graph-search input[aria-label="搜索节点"]{padding-right:36px;min-height:38px;font-size:16px}
+.lib-clear{position:absolute;right:2px;top:0;width:40px;height:44px;font-size:20px}
+.lh-graph-results li button,.lh-graph-node-card a{overflow-wrap:anywhere}
+.lh-mastery .lhm-bar{flex-wrap:wrap;gap:6px}
+.lh-mastery .lhm-status{min-width:76px}
+.lh-mastery .lhm-bar input[type=search]{min-height:42px;font-size:16px}
+@media(max-width:540px){
+ .lh-mastery .lhm-node{padding-left:14px}
+ .lh-mastery .lhm-header .lhm-grow{padding-left:14px}
+ .lh-mastery .lhm-w-date{width:5rem}
+ .lh-mastery .lhm-w-mastery{width:4rem}
+ .lh-mastery .lhm-nodename{gap:4px}
+ .lh-mastery .lhm-name{white-space:normal;overflow-wrap:anywhere}
+ .lh-mastery .lhm-toggle,.lh-mastery .lhm-iconbtn{min-height:44px;min-width:44px}
+}

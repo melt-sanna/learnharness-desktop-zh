@@ -1,0 +1,26 @@
+/* The native find bar belongs to the active lesson only. Keep controls
+   reachable at larger Android text scales and in a landscape split view. */
+.lh-classroom > header{flex-shrink:0;gap:.5rem;padding-inline:.75rem}
+.lh-classroom [data-plugin-chrome-title]{flex:1;min-width:0}
+.lh-classroom .lh-find-toggle{
+ display:inline-flex;align-items:center;justify-content:center;flex:none;
+ width:2.5rem;height:2.5rem;min-width:36px;border-radius:.5rem;color:var(--muted-foreground)
+}
+.lh-classroom .lh-find-toggle:is(:hover,:focus-visible){background:var(--accent);color:var(--foreground)}
+.lh-classroom [data-testid=session-find]{height:auto;min-height:46px;padding-inline:12px;gap:4px}
+.lh-classroom [data-testid=session-find] button {height:40px;width:36px}
+.lh-classroom [data-testid=session-find] input{min-height:36px}
+.lh-classroom [data-testid=session-find-count]{min-width:0;flex-shrink:1;overflow:hidden;text-overflow:ellipsis}
+.lh-classroom [data-testid=submitted-images] button:focus-visible{outline:2px solid var(--primary)}
+.lh-media-retry{color:var(--muted-foreground);font-size:.875rem;padding:.5rem;text-decoration:underline}
+@media(max-width:420px){
+ .lh-classroom > header{gap:.25rem;padding-inline:.5rem}
+ .lh-classroom [data-plugin-chrome-title]{font-size:clamp(18px,5.6vw,24px)}
+ .lh-classroom [data-testid=session-find]>svg{display:none}
+}
+@media(max-height:510px){
+ .lh-classroom > header{height:46px}
+ .lh-classroom [data-testid=session-find]{min-height:38px}
+ .lh-classroom:has([data-testid=session-find]) .lh-question-scroll{max-height:25dvh}
+}
+
